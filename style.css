@@ -1,0 +1,102 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #000;
+  --surface: #303030;
+  --utility: #a5a5a5;
+  --text: #fff;
+  --utility-text: #000;
+  --accent: #ff9f0a;
+  --border: #444;
+
+  --space-xs: 6px;
+  --space-sm: 10px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+
+  --motion-fast: all 0.2s;
+  --motion-slow: all 0.3s;
+}
+
+body.light {
+  --bg: #f2f2f7;
+  --surface: #ffffff;
+  --utility: #d5d5da;
+  --text: #171717;
+  --utility-text: #000;
+  --accent: #ff9500;
+  --border: #dedee3;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: var(--motion-slow);
+}
+
+.calculator-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+}
+
+.calculator {
+  display: flex;
+  flex-direction: column;
+  min-width: 500px;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-xs);
+}
+
+.top-bar h2 {
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.top-actions button {
+  background: transparent;
+  border: none;
+  color: var(--accent);
+  font-size: 22px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.display {
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-sm);
+  padding: 20px 10px 30px;
+  overflow: hidden;
+}
+
+#previousDisplay {
+  color: #999;
+  font-size: 20px;
+}
+
+#currentDisplay {
+  font-size: 75px;
+}
+
