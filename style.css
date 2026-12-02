@@ -45,13 +45,13 @@ body {
   align-items: center;
   justify-content: center;
   gap: var(--space-lg);
-  padding: var(--space-lg);
+  padding: var(--space-md);
 }
 
 .calculator {
   display: flex;
   flex-direction: column;
-  min-width: 500px;
+  min-width: 400px;
 }
 
 .top-bar {
@@ -82,7 +82,7 @@ body {
 }
 
 .display {
-  min-height: 160px;
+  min-height: 150px;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -100,3 +100,38 @@ body {
   font-size: 75px;
 }
 
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  place-items: center;
+}
+
+.btn {
+  width: 95px;
+  height: 95px;
+  border: none;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 32px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: var(--motion-fast) ease;
+}
+
+.utility {
+  background: var(--utility);
+  color: var(--utility-text);
+}
+
+.operator {
+  background: var(--accent);
+  color: white;
+}
+
+.zero {
+  grid-column: span 2;
+  width: 100%;
+  border-radius: 100px;
+}
