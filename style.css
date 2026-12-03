@@ -49,7 +49,7 @@ body {
 
 /* Calculator */
 .calculator {
-  max-width: 400px;
+  max-width: 420px;
   display: flex;
   flex-direction: column;
   margin: auto;
@@ -87,6 +87,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
+  justify-content: flex-end;
   gap: var(--space-xs);
   padding: 20px 10px 30px;
 }
@@ -103,13 +104,13 @@ body {
 .buttons {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  gap: var(--space-sm);
   place-items: center;
 }
 
 .btn {
-  width: 80px;
-  height: 80px;
+  width: 84px;
+  height: 84px;
   display: grid;
   place-items: center;
   border: none;
