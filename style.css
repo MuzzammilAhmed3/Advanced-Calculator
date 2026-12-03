@@ -83,12 +83,12 @@ body {
 }
 
 .display {
-  min-height: 150px;
+  min-height: 170px;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: var(--space-xs);
-  padding: 10px 10px 30px;
+  padding: 20px 10px 30px;
 }
 
 #previousDisplay {
@@ -97,19 +97,19 @@ body {
 }
 
 #currentDisplay {
-  font-size: 65px;
+  font-size: 60px;
 }
 
 .buttons {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
+  gap: 10px;
   place-items: center;
 }
 
 .btn {
-  width: 86px;
-  height: 86px;
+  width: 80px;
+  height: 80px;
   display: grid;
   place-items: center;
   border: none;
