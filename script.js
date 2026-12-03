@@ -1,0 +1,270 @@
+const currentDisplay = document.getElementById("currentDisplay");
+const previousDisplay = document.getElementById("previousDisplay");
+
+const historyPanel = document.getElementById("historyPanel");
+const historyList = document.getElementById("historyList");
+
+let currentValue = "0";
+let previousValue = null;
+let operator = null;
+let shouldReset = false;
+
+// Load Saved Data
+let history = JSON.parse(localStorage.getItem("calcHistory")) || [];
+console.log(history);
+
+// Saved History
+const saveHistory = (expression, result) => {
+  const item = {
+    expression,
+    result,
+    time: new Date().toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+    }),
+    date: new Date().toLocaleDateString(),
+  };
+
+  history.unshift(item);
+
+  localStorage.setItem("calcHistory", JSON.stringify(history));
+
+  renderHistory();
+};
+
+const renderHistory = () => {};
+
+// const renderHistory = () => {
+//   if (!historyList) return;
+//   historyList.innerHTML = history.map((item) => `<li>${item}</li>`).join("");
+// };
+
+// Display
+const updateDisplay = () => {
+  currentDisplay.textContent = currentValue;
+
+  if (previousValue !== null && operator) {
+    previousDisplay.textContent = `${previousValue} ${getSymbol(operator)}`;
+  } else {
+    previousDisplay.textContent = "";
+  }
+};
+
+const getSymbol = (opt) => {
+  return (
+    {
+      "+": "+",
+      "-": "-",
+      "*": "x",
+      "/": "/",
+    }[opt] || opt
+  );
+};
+
+// Number Buttons
+const addNumber = (number) => {
+  if (currentValue === "Error") {
+    clearAll();
+  }
+
+  if (shouldReset) {
+    currentValue = number;
+    shouldReset = false;
+  } else if (currentValue === "0") {
+    currentValue = number;
+  } else if (currentValue.length < 12) {
+    currentValue += number;
+  }
+
+  updateDisplay();
+};
+
+// Decimal
+const addDecimal = () => {
+  if (currentValue === "Error") {
+    clearAll();
+  }
+
+  if (shouldReset) {
+    currentValue = "0";
+    shouldReset = false;
+  }
+
+  if (!currentValue.includes(".")) {
+    currentValue += ".";
+  }
+
+  updateDisplay();
+};
+
+// Clear All
+const clearAll = () => {
+  currentValue = "0";
+  previousValue = null;
+  operator = null;
+  shouldReset = false;
+
+  updateDisplay();
+};
+
+// Backspace / Clear Last Digit
+const clear = () => {
+  if (currentValue === "Error" || shouldReset) {
+    clearAll();
+    return;
+  }
+
+  currentValue = currentValue.slice(0, -1);
+
+  if (currentValue === "" || currentValue === "-") {
+    currentValue = "0";
+  }
+
+  updateDisplay();
+};
+
+// Percentage
+const percentage = () => {
+  if (currentValue === "Error") return;
+
+  const num = Number(currentValue);
+  if (Number.isNaN(num)) return;
+
+  currentValue = String(Number((num / 100).toPrecision(12)));
+  shouldReset = false;
+
+  updateDisplay();
+};
+
+// Select Operator
+const selectOperator = (opt) => {
+  if (currentValue === "Error") return;
+
+  if (operator && !shouldReset) {
+    calculate();
+    if (currentValue === "Error") return;
+  }
+
+  previousValue = Number(currentValue);
+  operator = opt;
+  shouldReset = true;
+
+  updateDisplay();
+};
+
+// Calculate
+const calculate = () => {
+  if (operator === null && previousValue === null) return;
+
+  const first = previousValue;
+  const second = Number(currentValue);
+
+  let result;
+
+  switch (operator) {
+    case "+":
+      result = first + second;
+      break;
+
+    case "-":
+      result = first - second;
+      break;
+
+    case "*":
+      result = first * second;
+      break;
+
+    case "/":
+      if (second === 0) {
+        currentValue = "Error";
+        previousValue = null;
+        operator = null;
+        shouldReset = false;
+
+        updateDisplay();
+        return;
+      }
+
+      result = first / second;
+      break;
+  }
+
+  // Prevent Floating Point Display Issues
+  result = Number(result.toPrecision(12));
+
+  const expression = `${first} ${getSymbol(operator)} ${second}`;
+  saveHistory(expression, result);
+
+  currentValue = String(result);
+
+  previousValue = null;
+  operator = null;
+  shouldReset = true;
+
+  updateDisplay();
+};
+
+document.querySelectorAll("[data-number]").forEach((button) => {
+  button.addEventListener("click", () => {
+    addNumber(button.innerHTML);
+  });
+});
+
+document.querySelectorAll("[data-operator]").forEach((button) => {
+  button.addEventListener("click", () => {
+    selectOperator(button.dataset.operator);
+  });
+});
+
+document.querySelectorAll("[data-action]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const action = button.dataset.action;
+
+    switch (action) {
+      case "clearAll":
+        clearAll();
+        break;
+
+      case "clear":
+        clear();
+        break;
+
+      case "percent":
+        percentage();
+        break;
+
+      case "decimal":
+        addDecimal();
+        break;
+
+      case "calculate":
+        calculate();
+        break;
+    }
+  });
+});
+
+// Theme Toggle
+const themeToggle = document.getElementById("themeToggle");
+
+// Load Saved Theme
+themeToggle.addEventListener("click", () => {
+  document.body.classList.toggle("light");
+
+  const isLight = document.body.classList.contains("light");
+
+  themeToggle.textContent = isLight ? "LT" : "DT";
+
+  localStorage.setItem("calcTheme", isLight ? "light" : "dark");
+});
+
+const historyToggle = document.getElementById("historyToggle");
+
+if (historyToggle && historyPanel) {
+  historyToggle.addEventListener("click", () => {
+    historyPanel.classList.toggle("open");
+  });
+}
+
+renderHistory();
+updateDisplay();
