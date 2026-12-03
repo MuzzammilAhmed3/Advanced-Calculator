@@ -14,42 +14,42 @@
         <header class="top-bar">
           <h2>Calculator</h2>
           <div class="top-actions">
-            <button type="button">TC</button>
-            <button type="button">H</button>
+            <button type="button" id="themeToggle">TC</button>
+            <button type="button" id="historyToggle">H</button>
           </div>
         </header>
 
         <!-- Display -->
         <div class="display">
-          <div id="previousDisplay">45 + 55</div>
-          <div id="currentDisplay">23436.4</div>
+          <div id="previousDisplay"></div>
+          <div id="currentDisplay"></div>
         </div>
 
         <!-- Buttons -->
         <div class="buttons">
-          <button class="btn utility">AC</button>
-          <button class="btn utility">C</button>
-          <button class="btn utility">%</button>
-          <button class="btn operator">/</button>
+          <button class="btn utility" data-action="clearAll">AC</button>
+          <button class="btn utility" data-action="clear">C</button>
+          <button class="btn utility" data-action="percent">%</button>
+          <button class="btn operator" data-operator="/">/</button>
 
-          <button class="btn">7</button>
-          <button class="btn">8</button>
-          <button class="btn">9</button>
-          <button class="btn operator">x</button>
+          <button class="btn" data-number="7">7</button>
+          <button class="btn" data-number="8">8</button>
+          <button class="btn" data-number="9">9</button>
+          <button class="btn operator" data-operator="*">x</button>
 
-          <button class="btn">4</button>
-          <button class="btn">5</button>
-          <button class="btn">6</button>
-          <button class="btn operator">-</button>
+          <button class="btn" data-number="4">4</button>
+          <button class="btn" data-number="5">5</button>
+          <button class="btn" data-number="6">6</button>
+          <button class="btn operator" data-operator="-">-</button>
 
-          <button class="btn">1</button>
-          <button class="btn">2</button>
-          <button class="btn">3</button>
-          <button class="btn operator">+</button>
+          <button class="btn" data-number="1">1</button>
+          <button class="btn" data-number="2">2</button>
+          <button class="btn" data-number="3">3</button>
+          <button class="btn operator" data-operator="+">+</button>
 
-          <button class="btn zero">0</button>
-          <button class="btn">.</button>
-          <button class="btn operator">=</button>
+          <button class="btn zero" data-number="0">0</button>
+          <button class="btn" data-action="decimal">.</button>
+          <button class="btn operator" data-action="calculate">=</button>
         </div>
       </section>
 
@@ -62,15 +62,15 @@
         </div>
 
         <div class="history-list" id="historyList">
-          <div class="history-item">
+          <!-- <div class="history-item">
             <div>
               <div class="history-expression">-89888.78 - 6540.9</div>
               <div class="history-time">06:19 PM . 12/2/2026</div>
             </div>
 
             <div class="history-result">= -96429.68</div>
-          </div>
-          <!-- <p class="empty-history">No calculations yet</p> -->
+          </div> -->
+          <p class="empty-history">No calculations yet</p>
         </div>
       </aside>
     </main>
