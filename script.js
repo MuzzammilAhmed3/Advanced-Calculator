@@ -201,7 +201,7 @@ const renderHistory = () => {
   historyList.innerHTML = history.length ? "" : `<p class="empty-history">No calculations yet</p>`;
 
   history.forEach((item) => {
-    historyList.innerHTML += `<div class="history-item">
+    historyList.innerHTML += `<div class="history-item" data-result="${item.result}">
             <div>
               <div class="history-expression">${item.expression}</div>
               <div class="history-time">${item.time} · ${item.date}</div>
@@ -211,6 +211,19 @@ const renderHistory = () => {
           </div>`;
   });
 };
+
+historyList.addEventListener("click", (event) => {
+  const item = event.target.closest(".history-item");
+
+  if (!item) return;
+
+  currentValue = item.dataset.result;
+  previousValue = null;
+  operator = null;
+  shouldReset = true;
+
+  updateDisplay();
+});
 
 // Clear Histroy
 
