@@ -18,18 +18,29 @@ const updateDisplay = () => {
   currentDisplay.textContent = currentValue;
 
   if (previousValue !== null && operator) {
-    previousDisplay.textContent = `${currentValue} ${getSymbol(operator)}`;
+    previousDisplay.textContent = `${previousValue} ${getSymbol(operator)}`;
   } else {
     previousDisplay.textContent = "";
   }
 };
 
 const getSymbol = (opt) => {
-  console.log(opt);
+  return (
+    {
+      "+": "+",
+      "-": "-",
+      "*": "x",
+      "/": "/",
+    }[opt] || opt
+  );
 };
 
 // Number Buttons
 const addNumber = (number) => {
+  if (currentValue === "Error") {
+    clearAll();
+  }
+
   if (shouldReset) {
     currentValue = number;
     shouldReset = false;
@@ -42,10 +53,137 @@ const addNumber = (number) => {
   updateDisplay();
 };
 
-const selectOperator = (opt) => {
-  console.log(opt);
+// Decimal
+const addDecimal = () => {
+  if (currentValue === "Error") {
+    clearAll();
+  }
+
+  if (shouldReset) {
+    currentValue = "0";
+    shouldReset = false;
+  }
+
+  if (!currentValue.includes(".")) {
+    currentValue += ".";
+  }
+
+  updateDisplay();
 };
 
+// Clear All
+const clearAll = () => {
+  currentValue = "0";
+  previousValue = null;
+  operator = null;
+  shouldReset = false;
+
+  updateDisplay();
+};
+
+// Backspace / Clear Last Digit
+const clear = () => {
+  if (currentValue === "Error" || shouldReset) {
+    clearAll();
+    return;
+  }
+
+  currentValue = currentValue.slice(0, -1);
+
+  if (currentValue === "" || currentValue === "-") {
+    currentValue = "0";
+  }
+
+  updateDisplay();
+};
+
+// Percentage
+const percentage = () => {
+  if (currentValue === "Error") return;
+
+  const num = Number(currentValue);
+  if (Number.isNaN(num)) return;
+
+  currentValue = String(Number((num / 100).toPrecision(12)));
+  shouldReset = false;
+
+  updateDisplay();
+};
+
+// Select Operator
+const selectOperator = (opt) => {
+  if (currentValue === "Error") return;
+
+  if (operator && !shouldReset) {
+    calculate();
+    if (currentValue === "Error") return;
+  }
+
+  previousValue = Number(currentValue);
+  operator = opt;
+  shouldReset = true;
+
+  updateDisplay();
+};
+
+// Calculate
+const calculate = () => {
+  if (operator === null && previousValue === null) return;
+
+  const first = previousValue;
+  const second = Number(currentValue);
+
+  let result;
+
+  switch (operator) {
+    case "+":
+      result = first + second;
+      break;
+
+    case "-":
+      result = first - second;
+      break;
+
+    case "*":
+      result = first * second;
+      break;
+
+    case "/":
+      if (second === 0) {
+        currentValue = "Error";
+        previousValue = null;
+        operator = null;
+        shouldReset = false;
+
+        updateDisplay();
+        return;
+      }
+
+      result = first / second;
+      break;
+  }
+
+  // Prevent Floating Point Display Issues
+  result = Number(result.toFixed(12));
+
+  const expression = `${first} ${getSymbol(operator)} ${second}`;
+  saveHistory(expression, result);
+
+  currentValue = String(result);
+
+  previousValue = null;
+  operator = null;
+  shouldReset = true;
+
+  updateDisplay();
+};
+
+// Saved History
+const saveHistory = (expression , result) => {
+
+}
+
+// Button Events
 document.querySelectorAll("[data-number]").forEach((button) => {
   button.addEventListener("click", () => {
     addNumber(button.dataset.number);
@@ -61,8 +199,6 @@ document.querySelectorAll("[data-operator]").forEach((button) => {
 document.querySelectorAll("[data-action]").forEach((button) => {
   button.addEventListener("click", () => {
     const action = button.dataset.action;
-
-    console.log(action);
 
     switch (action) {
       case "clearAll":
