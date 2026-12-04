@@ -179,9 +179,42 @@ const calculate = () => {
 };
 
 // Saved History
-const saveHistory = (expression , result) => {
+const saveHistory = (expression, result) => {
+  const item = {
+    expression,
+    result,
+    time: new Date().toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+    }),
+    date: new Date().toLocaleDateString(),
+  };
 
-}
+  history.unshift(item)
+
+  localStorage.setItem("calcHistory" , JSON.stringify(history))
+};
+
+// Show History
+const renderHistory = () => {};
+
+// Clear Histroy
+
+// History Toggle
+
+// Theme Toggle
+const themeToggle = document.getElementById("themeToggle");
+
+// Load Saved Theme
+themeToggle.addEventListener("click", () => {
+  document.body.classList.toggle("light");
+
+  const isLight = document.body.classList.contains("light");
+  console.log(isLight);
+
+  themeToggle.textContent = isLight ? "LT" : "DT";
+  localStorage.setItem("calcTheme", isLight ? "light" : "dark");
+});
 
 // Button Events
 document.querySelectorAll("[data-number]").forEach((button) => {
@@ -224,18 +257,5 @@ document.querySelectorAll("[data-action]").forEach((button) => {
   });
 });
 
-// Theme Toggle
-const themeToggle = document.getElementById("themeToggle");
-
-// Load Saved Theme
-themeToggle.addEventListener("click", () => {
-  document.body.classList.toggle("light");
-
-  const isLight = document.body.classList.contains("light");
-  console.log(isLight);
-
-  themeToggle.textContent = isLight ? "LT" : "DT";
-  localStorage.setItem("calcTheme", isLight ? "light" : "dark");
-});
-
 updateDisplay();
+renderHistory();
