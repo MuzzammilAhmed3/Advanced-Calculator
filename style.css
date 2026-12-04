@@ -153,6 +153,7 @@ body {
   display: flex;
   flex-direction: column;
   min-width: 430px;
+  max-height: calc(100vh - 2 * var(--space-lg));
 }
 
 .history-header {
@@ -176,7 +177,12 @@ body {
 }
 
 .history-list {
+  flex: 1;
+  min-height: 0;
   padding: var(--space-sm) var(--space-lg);
+  overflow-y: auto;
+  scrollbar-color: var(--accent) var(--surface);
+  scrollbar-width: thin;
 }
 
 .history-item {

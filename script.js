@@ -11,7 +11,6 @@ let shouldReset = false;
 
 // Load Saved Data
 let history = JSON.parse(localStorage.getItem("calcHistory")) || [];
-console.log(history);
 
 // Display
 const updateDisplay = () => {
@@ -190,13 +189,28 @@ const saveHistory = (expression, result) => {
     date: new Date().toLocaleDateString(),
   };
 
-  history.unshift(item)
+  history.unshift(item);
 
-  localStorage.setItem("calcHistory" , JSON.stringify(history))
+  localStorage.setItem("calcHistory", JSON.stringify(history));
+
+  renderHistory();
 };
 
 // Show History
-const renderHistory = () => {};
+const renderHistory = () => {
+  historyList.innerHTML = history.length ? "" : `<p class="empty-history">No calculations yet</p>`;
+
+  history.forEach((item) => {
+    historyList.innerHTML += `<div class="history-item">
+            <div>
+              <div class="history-expression">${item.expression}</div>
+              <div class="history-time">${item.time} · ${item.date}</div>
+            </div>
+
+            <div class="history-result">${item.result}</div>
+          </div>`;
+  });
+};
 
 // Clear Histroy
 
