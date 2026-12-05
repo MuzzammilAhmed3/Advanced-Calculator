@@ -226,9 +226,19 @@ historyList.addEventListener("click", (event) => {
 });
 
 // Clear Histroy
-document.getElementById("")
+document.getElementById("clearHistory").addEventListener("click", () => {
+  history = [];
+
+  localStorage.removeItem("calcHistory");
+
+  renderHistory();
+});
 
 // History Toggle
+document.getElementById("closeHistory").addEventListener(() => {
+  historyPanel.classList.add("show")
+})
+
 
 // Theme Toggle
 const themeToggle = document.getElementById("themeToggle");
