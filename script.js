@@ -226,6 +226,7 @@ historyList.addEventListener("click", (event) => {
 });
 
 // Clear Histroy
+document.getElementById("")
 
 // History Toggle
 
