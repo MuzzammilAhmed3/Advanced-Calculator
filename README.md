@@ -50,7 +50,6 @@ While building this project, I practiced:
 
 - [ ] Scientific calculator functions.
 - [ ] Keyboard input support.
-- [ ] Backspace functionality.
 - [ ] Sound effects for button clicks.
 - [ ] Export calculation history.
 - [ ] Advanced mathematical operations.
