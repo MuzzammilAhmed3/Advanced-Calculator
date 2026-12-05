@@ -223,6 +223,10 @@ historyList.addEventListener("click", (event) => {
   shouldReset = true;
 
   updateDisplay();
+
+  if (window.innerWidth <= 980) {
+    historyPanel.classList.remove("show");
+  }
 });
 
 // Clear Histroy
@@ -235,10 +239,13 @@ document.getElementById("clearHistory").addEventListener("click", () => {
 });
 
 // History Toggle
-document.getElementById("closeHistory").addEventListener(() => {
-  historyPanel.classList.add("show")
-})
+document.getElementById("historyToggle").addEventListener("click", () => {
+  historyPanel.classList.add("show");
+});
 
+document.getElementById("closeHistory").addEventListener("click", () => {
+  historyPanel.classList.remove("show");
+});
 
 // Theme Toggle
 const themeToggle = document.getElementById("themeToggle");
@@ -248,7 +255,6 @@ themeToggle.addEventListener("click", () => {
   document.body.classList.toggle("light");
 
   const isLight = document.body.classList.contains("light");
-  console.log(isLight);
 
   themeToggle.textContent = isLight ? "LT" : "DT";
   localStorage.setItem("calcTheme", isLight ? "light" : "dark");
