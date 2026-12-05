@@ -256,7 +256,10 @@ themeToggle.addEventListener("click", () => {
 
   const isLight = document.body.classList.contains("light");
 
-  themeToggle.textContent = isLight ? "LT" : "DT";
+  themeToggle.innerHTML = isLight
+    ? `<i class="fa-regular fa-moon"></i>`
+    : `<i class="fa-solid fa-moon"></i>`;
+
   localStorage.setItem("calcTheme", isLight ? "light" : "dark");
 });
 

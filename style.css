@@ -222,3 +222,41 @@ body {
   margin-top: 40px;
   font-size: 20px;
 }
+
+@media (max-width: 980px) {
+  body {
+    align-items: flex-start;
+  }
+
+  .calculator-container {
+    grid-template-columns: 1fr;
+    padding: 15px;
+    min-height: 100vh;
+    gap: 15px;
+  }
+
+  .calculator {
+    min-height: 85vh;
+  }
+
+  .display {
+    min-height: 170px;
+  }
+
+  .buttons {
+    gap: 10px;
+  }
+
+  .history-panel {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    border-radius: 0;
+    max-height: 100%;
+  }
+
+  .history-panel.show {
+    display: flex;
+  }
+}
