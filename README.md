@@ -1,6 +1,6 @@
 # Advanced Calculator
 
-A modern, responsive, and interactive calculator built using **HTML, CSS, and JavaScript**. It features a clean interface inspired by the iPhone calculator, with calculation history and dark/light theme switching.
+A modern, responsive, and interactive calculator built using **HTML, CSS, and JavaScript**. It features a clean interface inspired by the IPhone calculator, with calculation history and dark/light theme switching.
 
 ## Features
 
