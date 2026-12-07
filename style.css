@@ -44,10 +44,12 @@ body {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-lg);
-  padding: var(--space-lg);
+  padding: 3%;
+  min-height: 100vh;
 }
 
 /* Calculator */
+
 .calculator {
   max-width: 420px;
   display: flex;
@@ -224,19 +226,10 @@ body {
 }
 
 @media (max-width: 980px) {
-  body {
-    align-items: flex-start;
-  }
-
   .calculator-container {
     grid-template-columns: 1fr;
     padding: 15px;
-    min-height: 100vh;
     gap: 15px;
-  }
-
-  .calculator {
-    min-height: 85vh;
   }
 
   .display {
