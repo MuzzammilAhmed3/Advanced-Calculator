@@ -44,7 +44,7 @@ body {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-lg);
-  padding: 3%;
+  padding: var(--space-lg);
   min-height: 100vh;
 }
 
@@ -154,8 +154,11 @@ body {
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  width: 100%;
   min-width: 430px;
+  height: 680px;
   max-height: calc(100vh - 2 * var(--space-lg));
+  margin: auto;
 }
 
 .history-header {
