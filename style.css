@@ -232,14 +232,6 @@ body {
     gap: 15px;
   }
 
-  .display {
-    min-height: 170px;
-  }
-
-  .buttons {
-    gap: 10px;
-  }
-
   .history-panel {
     display: none;
     position: fixed;
