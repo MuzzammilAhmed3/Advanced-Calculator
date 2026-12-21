@@ -274,6 +274,8 @@ themeToggle.addEventListener("click", () => {
 
   applyTheme(newTheme);
   localStorage.setItem("calcTheme", newTheme);
+
+  console.log(localStorage.getItem("calcTheme"));
 });
 
 // Button Events
