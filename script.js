@@ -251,16 +251,25 @@ document.getElementById("closeHistory").addEventListener("click", () => {
 const themeToggle = document.getElementById("themeToggle");
 
 // Load Saved Theme
-themeToggle.addEventListener("click", () => {
-  document.body.classList.toggle("light");
-
-  const isLight = document.body.classList.contains("light");
+const applyTheme = (theme) => {
+  const isLight = 
 
   themeToggle.innerHTML = isLight
     ? `<i class="fa-regular fa-moon"></i>`
     : `<i class="fa-solid fa-moon"></i>`;
+};
 
-  localStorage.setItem("calcTheme", isLight ? "light" : "dark");
+const savedTheme = localStorage.getItem("calcTheme");
+if (savedTheme) {
+  applyTheme(savedTheme);
+}
+
+themeToggle.addEventListener("click", () => {
+  const isCurrentlyLight = document.body.classList.contains("light");
+  const newTheme = isCurrentlyLight ? "dark" : "light";
+
+  applyTheme(newTheme);
+  localStorage.setItem("calcTheme", newTheme);
 });
 
 // Button Events
