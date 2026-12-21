@@ -252,16 +252,15 @@ const themeToggle = document.getElementById("themeToggle");
 
 // Load Saved Theme
 const applyTheme = (theme) => {
-  const isLight = theme === "light"
+  const isLight = theme === "light";
 
   if (isLight) {
-    document.body.classList.add("light")
-    themeToggle.innerHTML = 
+    document.body.classList.add("light");
+    themeToggle.innerHTML = `<i class="fa-regular fa-moon"></i>`;
+  } else {
+    document.body.classList.add("dark");
+    themeToggle.innerHTML = `<i class="fa-solid fa-moon"></i>`;
   }
-
-  themeToggle.innerHTML = isLight
-    ? `<i class="fa-regular fa-moon"></i>`
-    : `<i class="fa-solid fa-moon"></i>`;
 };
 
 const savedTheme = localStorage.getItem("calcTheme");
