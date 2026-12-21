@@ -252,7 +252,12 @@ const themeToggle = document.getElementById("themeToggle");
 
 // Load Saved Theme
 const applyTheme = (theme) => {
-  const isLight = 
+  const isLight = theme === "light"
+
+  if (isLight) {
+    document.body.classList.add("light")
+    themeToggle.innerHTML = 
+  }
 
   themeToggle.innerHTML = isLight
     ? `<i class="fa-regular fa-moon"></i>`
