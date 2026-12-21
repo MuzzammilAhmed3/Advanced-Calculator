@@ -258,7 +258,7 @@ const applyTheme = (theme) => {
     document.body.classList.add("light");
     themeToggle.innerHTML = `<i class="fa-regular fa-moon"></i>`;
   } else {
-    document.body.classList.add("dark");
+    document.body.classList.remove("light");
     themeToggle.innerHTML = `<i class="fa-solid fa-moon"></i>`;
   }
 };
